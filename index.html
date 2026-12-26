@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Почему для одних изменений мы находим силы и время, а для других — нет · Коуч, психолог-консультант</title>
+<meta name="description" content="Как превращать «я хочу» в реальные изменения: на примере моего пути к чистому питанию без ограничений и срывов.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Почему для одних изменений мы находим силы и время, а для других — нет">
+<meta property="og:description" content="Как превращать «я хочу» в реальные изменения: на примере пути к чистому питанию без ограничений и срывов.">
+<meta property="og:url" content="https://tativitko.github.io/goals/">
+<meta property="og:image" content="https://tativitko.github.io/goals/img/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F7F5F0'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237D8E7E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Prata&display=swap">
+<style>
+:root{
+  --bg:#f7f5f0;
+  --surface:#ffffff;
+  --surface-tint:#f0ece3;
+  --ink:#1c1b19;
+  --ink-soft:#4a4742;
+  --muted:#807b73;
+  --hairline:rgba(28,27,25,.10);
+  --hairline-strong:rgba(28,27,25,.20);
+  --sage:#7c8e78;
+  --sage-soft:#e5eadc;
+  --sage-deep:#5b6d59;
+  --sand:#b59e84;
+  --sand-soft:#f3ede4;
+  --serif:"Prata",Georgia,"Times New Roman",serif;
+  --sans:"Onest",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:76px;
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+[hidden]{display:none!important}
+p{margin:0}
+a{color:inherit}
+b,strong{font-weight:500;color:var(--ink)}
+
+/* верхняя стеклянная панель (Apple / BORK) */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(247,245,240,.84);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--hairline);
+}
+.topbar-inner{
+  max-width:1120px;
+  margin:0 auto;
+  padding:14px max(20px,env(safe-area-inset-left,0px));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  text-decoration:none;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.brand-handle{
+  font-size:.78rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink);
+  font-weight:500;
+}
+.brand-role{
+  font-size:.66rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:300;
+}
+.top-nav{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  font-size:.76rem;
+  letter-spacing:.03em;
+  color:var(--muted);
+}
+.top-nav a{
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .2s var(--ease);
+}
+.top-nav a:hover{color:var(--ink)}
+.top-cta{
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--ink);
+  border:1px solid var(--hairline-strong);
+  padding:7px 14px;
+  border-radius:999px;
+  white-space:nowrap;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.top-cta:hover{
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
+}
+@media (max-width:960px){.top-nav{display:none}}
+.progress-track{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:1.5px;
+  background:transparent;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:var(--sage);
+  transition:width .08s linear;
+}
+
+/* hero — журнальный сплит */
+.hero{
+  max-width:1080px;
+  margin:0 auto;
+  padding:clamp(40px,7vw,88px) max(20px,env(safe-area-inset-left,0px)) clamp(56px,8vw,96px);
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(32px,6vw,72px);
+  align-items:center;
+  border-bottom:1px solid var(--hairline);
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--sage-deep);
+  font-weight:400;
+}
+.eyebrow::before{
+  content:"";
+  width:24px;
+  height:1px;
+  background:var(--sage);
+}
+.hero-copy{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(2.1rem,4.4vw,3.45rem);
+  line-height:1.16;
+  letter-spacing:-.015em;
+  margin:0;
+  text-wrap:balance;
+}
+.hero-sub{
+  font-size:clamp(1rem,1.6vw,1.12rem);
+  color:var(--ink-soft);
+  max-width:44ch;
+  line-height:1.68;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:18px;
+  padding-top:8px;
+}
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:var(--ink);
+  color:var(--bg);
+  text-decoration:none;
+  font-size:.82rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:14px 26px;
+  border-radius:999px;
+  transition:transform .25s var(--ease),background .25s var(--ease);
+}
+.btn-primary:hover{
+  background:var(--sage-deep);
+  transform:translateY(-1px);
+}
+.meta-note{
+  font-size:.82rem;
+  color:var(--muted);
+}
+
+/* рамки для реальных фото */
+.photo-frame{
+  margin:0;
+  position:relative;
+  overflow:hidden;
+  background:var(--surface-tint);
+  border:1px solid var(--hairline);
+}
+.photo-frame.portrait{aspect-ratio:4/5;border-radius:2px}
+.photo-frame.landscape{aspect-ratio:16/10;border-radius:2px}
+.photo-frame img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  transition:transform .9s var(--ease);
+}
+.photo-frame:hover img{transform:scale(1.025)}
+.photo-caption{
+  margin-top:10px;
+  font-size:.76rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+.photo-caption.stacked{
+  flex-direction:column;
+  gap:5px;
+  text-transform:none;
+  letter-spacing:.01em;
+}
+.photo-caption.stacked .cap-top{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:4px 10px;
+  font-size:.74rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--sage-deep);
+  font-weight:500;
+}
+.photo-caption.stacked .cap-body{
+  font-size:.79rem;
+  line-height:1.48;
+  color:var(--muted);
+}
+.photo-frame.is-empty{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:28px;
+  background:linear-gradient(145deg,#f3efe7 0%,#eae4d8 100%);
+  color:var(--muted);
+}
+.photo-frame.is-empty img{display:none}
+.photo-placeholder{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  max-width:28ch;
+}
+.photo-frame.is-empty .photo-placeholder{display:flex}
+.photo-placeholder span{
+  font-family:var(--serif);
+  font-size:1.05rem;
+  color:var(--ink-soft);
+}
+.photo-placeholder small{
+  font-size:.76rem;
+  letter-spacing:.04em;
+  color:var(--muted);
+}
+
+@media (max-width:860px){
+  .hero{
+    grid-template-columns:1fr;
+    gap:36px;
+  }
+  .photo-frame.portrait{aspect-ratio:4/3}
+}
+
+/* основная колонка */
+.container{
+  max-width:740px;
+  margin:0 auto;
+  padding:0 max(20px,env(safe-area-inset-left,0px)) 96px;
+}
+
+.section{
+  padding-top:clamp(64px,9vw,108px);
+}
+.section-head{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-bottom:34px;
+  padding-bottom:24px;
+  border-bottom:1px solid var(--hairline);
+}
+.section-num{
+  font-size:.72rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--sand);
+  font-weight:500;
+}
+.section-head h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(1.75rem,3.6vw,2.55rem);
+  line-height:1.22;
+  letter-spacing:-.01em;
+  margin:0;
+  text-wrap:balance;
+}
+.prose{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  color:var(--ink-soft);
+}
+.prose .lead{
+  font-size:clamp(1.06rem,1.9vw,1.2rem);
+  color:var(--ink);
+  line-height:1.65;
+  font-weight:400;
+}
+
+/* списки в тексте */
+.editorial-list{
+  list-style:none;
+  margin:2px 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.editorial-list li{
+  padding-left:20px;
+  position:relative;
+}
+.editorial-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.72em;
+  width:7px;
+  height:1px;
+  background:var(--sage);
+}
+
+/* акцентная цитата */
+.editorial-quote{
+  margin:14px 0;
+  padding:26px clamp(20px,4vw,34px);
+  background:var(--surface);
+  border-left:2px solid var(--sage);
+  border-top:1px solid var(--hairline);
+  border-right:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+  font-family:var(--serif);
+  font-size:clamp(1.22rem,2.4vw,1.55rem);
+  line-height:1.45;
+  color:var(--ink);
+}
+
+/* тонкая вертикальная линия — акцент без нагромождения */
+.vertical-accent{
+  margin:6px 0;
+  padding:4px 0 4px 20px;
+  border-left:2px solid var(--sage);
+  color:var(--ink);
+  font-weight:400;
+  line-height:1.68;
+}
+
+/* мягкий курсивный акцент */
+.subtle-italic{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.12rem;
+  color:var(--sage-deep);
+  letter-spacing:.005em;
+}
+
+/* сплит: текст сбоку + личное фото рядом */
+.text-photo-split{
+  margin:14px 0;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(22px,4vw,36px);
+  align-items:center;
+}
+.text-photo-split.photo-left{
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+}
+.text-photo-copy{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+@media (max-width:680px){
+  .text-photo-split,
+  .text-photo-split.photo-left{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+}
+
+/* схема цепочки «А зачем?» */
+.why-chain{
+  margin-top:6px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  align-items:stretch;
+}
+.why-step{
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(181,158,132,.32);
+  padding:14px 13px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  position:relative;
+}
+.why-step.final-step{
+  background:var(--surface);
+  border-color:var(--sage);
+}
+.why-tag{
+  font-size:.64rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--sand);
+  font-weight:500;
+}
+.why-step.final-step .why-tag{color:var(--sage-deep)}
+.why-step p{
+  font-size:.82rem;
+  line-height:1.45;
+  color:var(--ink-soft);
+}
+.why-step.final-step p{color:var(--ink);font-weight:400}
+@media (max-width:680px){
+  .why-chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .why-chain{grid-template-columns:1fr}
+}
+
+/* дихотомия: Цель-состояние / Цель-инструмент */
+.duo-grid{
+  margin:10px 0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+@media (max-width:620px){.duo-grid{grid-template-columns:1fr}}
+.duo-card{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-top:2px solid var(--sage);
+  padding:22px 22px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.duo-card.tool{
+  border-top-color:var(--sand);
+  background:var(--surface);
+}
+.duo-kicker{
+  font-size:.68rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--sage-deep);
+  font-weight:500;
+}
+.duo-card.tool .duo-kicker{color:#866f55}
+.duo-card h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:1.12rem;
+  margin:0;
+  color:var(--ink);
+  line-height:1.3;
+}
+.duo-card p{
+  font-size:.93rem;
+  line-height:1.6;
+  color:var(--ink-soft);
+}
+
+/* тихая выноска / спойлер */
+.note-card{
+  margin:10px 0;
+  padding:26px clamp(20px,4vw,32px);
+  background:var(--sage-deep);
+  color:rgba(255,255,255,.92);
+  border:1px solid var(--sage-deep);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.note-card.sand{
+  background:var(--sand-soft);
+  color:var(--ink-soft);
+  border-color:rgba(181,158,132,.28);
+}
+.note-label{
+  font-size:.7rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.72);
+  font-weight:500;
+}
+.note-card.sand .note-label{color:#866f55}
+
+/* сравнение Раньше / Сейчас — две карточки */
+.compare-grid{
+  margin:14px 0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+@media (max-width:620px){.compare-grid{grid-template-columns:1fr}}
+.compare-col{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:26px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.compare-col.now{
+  background:var(--sage-deep);
+  border-color:var(--sage-deep);
+  color:rgba(255,255,255,.92);
+}
+.compare-col h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:1.3rem;
+  margin:0;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--hairline);
+  color:var(--ink);
+}
+.compare-col.now h3{
+  color:#ffffff;
+  border-bottom-color:rgba(255,255,255,.22);
+}
+.compare-col ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  font-size:.95rem;
+  line-height:1.58;
+}
+.compare-col.was ul{color:var(--muted)}
+.compare-col.now ul{color:rgba(255,255,255,.92)}
+.compare-col li{
+  padding-left:18px;
+  position:relative;
+}
+.compare-col li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.68em;
+  width:6px;
+  height:1px;
+  background:var(--sand);
+}
+.compare-col.now li::before{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  top:.55em;
+  background:rgba(255,255,255,.78);
+}
+
+/* фото-блок внутри статьи */
+.editorial-figure{
+  margin:22px 0;
+}
+
+/* интерактивные задания — стиль Apple / BORK */
+.workbook{
+  margin-top:18px;
+  background:var(--surface);
+  border:1px solid var(--hairline-strong);
+  padding:clamp(24px,4vw,36px);
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  box-shadow:0 12px 34px -24px rgba(28,27,25,.18);
+}
+.wb-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--hairline);
+}
+.wb-title{
+  font-family:var(--serif);
+  font-size:1.35rem;
+  font-weight:400;
+  color:var(--ink);
+}
+.wb-meta{
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sage-deep);
+}
+.wb-intro{
+  font-size:.95rem;
+  color:var(--ink-soft);
+  line-height:1.62;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.wb-questions{
+  margin:0;
+  padding-left:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  font-size:.95rem;
+  color:var(--ink);
+  line-height:1.58;
+}
+.wb-questions li::marker{
+  color:var(--sage-deep);
+  font-weight:500;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.field label{
+  font-size:.96rem;
+  font-weight:400;
+  color:var(--ink);
+  line-height:1.5;
+}
+.field-hint{
+  font-size:.86rem;
+  color:var(--muted);
+  line-height:1.52;
+  margin-top:-4px;
+}
+textarea,input[type="text"]{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--hairline-strong);
+  border-radius:2px;
+  color:var(--ink);
+  font:inherit;
+  font-size:.96rem;
+  line-height:1.6;
+  padding:13px 15px;
+  transition:border-color .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease);
+}
+textarea{min-height:102px;resize:vertical}
+textarea.tall{min-height:150px}
+textarea::placeholder,input[type="text"]::placeholder{color:#a19b92}
+textarea:focus,input[type="text"]:focus{
+  outline:none;
+  background:var(--surface);
+  border-color:var(--sage-deep);
+  box-shadow:0 0 0 3px rgba(91,109,89,.15);
+}
+
+/* Bento-сетка для ключевых выводов */
+.bento{
+  margin:12px 0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+@media (max-width:640px){.bento{grid-template-columns:1fr}}
+.bento-card{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.bento-card.tinted{background:var(--sand-soft);border-color:rgba(181,158,132,.26)}
+.bento-num{
+  font-size:.72rem;
+  letter-spacing:.18em;
+  color:var(--sand);
+  font-weight:500;
+}
+.bento-card h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:1.15rem;
+  margin:0;
+  color:var(--ink);
+}
+.bento-card p{
+  font-size:.93rem;
+  line-height:1.6;
+  color:var(--ink-soft);
+}
+
+/* блок экспорта ответов */
+.export-card{
+  background:var(--surface);
+  border:1px solid var(--hairline-strong);
+  padding:clamp(28px,5vw,42px);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.export-card h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(1.55rem,3.2vw,2.05rem);
+  margin:0;
+  color:var(--ink);
+}
+.export-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:16px;
+  padding-top:4px;
+}
+.btn-copy{
+  appearance:none;
+  border:none;
+  background:var(--sage-deep);
+  color:#ffffff;
+  font:inherit;
+  font-size:.82rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:15px 28px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.btn-copy:hover{background:var(--ink);transform:translateY(-1px)}
+.btn-ghost{
+  appearance:none;
+  background:none;
+  border:none;
+  color:var(--muted);
+  font:inherit;
+  font-size:.84rem;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  cursor:pointer;
+  padding:6px 0;
+  transition:color .2s;
+}
+.btn-ghost:hover{color:var(--ink)}
+.copy-status{
+  font-size:.88rem;
+  color:var(--sage-deep);
+  font-weight:400;
+  min-height:1.3em;
+}
+.copy-fallback{min-height:190px;font-size:.88rem}
+
+/* финал и кнопки соцсетей */
+.outro{
+  margin-top:clamp(72px,10vw,112px);
+  padding-top:clamp(48px,7vw,72px);
+  border-top:1px solid var(--hairline);
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+.outro-title{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(1.75rem,3.8vw,2.5rem);
+  line-height:1.22;
+  margin:0;
+  color:var(--ink);
+}
+.socials{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:8px;
+}
+@media (max-width:520px){.socials{grid-template-columns:1fr}}
+.social-btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 24px;
+  text-decoration:none;
+  border-radius:999px;
+  font-size:.84rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:400;
+  transition:transform .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease);
+}
+.social-btn:hover{transform:translateY(-2px)}
+.social-btn.tg{
+  background:var(--sage-deep);
+  color:#ffffff;
+}
+.social-btn.tg:hover{background:var(--ink)}
+.social-btn.ig{
+  background:var(--sand-soft);
+  color:var(--ink);
+  border:1px solid rgba(181,158,132,.48);
+}
+.social-btn.ig:hover{
+  background:var(--sand);
+  color:#ffffff;
+  border-color:var(--sand);
+}
+.social-btn span:last-child{font-size:1.05rem;line-height:1}
+
+footer{
+  margin-top:64px;
+  padding-top:28px;
+  border-top:1px solid var(--hairline);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  font-size:.78rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* плавное появление блоков */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .75s var(--ease),transform .75s var(--ease);
+}
+.reveal.in{
+  opacity:1;
+  transform:none;
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Навигация по статье">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-handle">@tati.vitko</span><span class="brand-role">Коуч, психолог-консультант</span></a>
+    <div class="top-nav">
+      <a href="#intro">Вступление</a>
+      <a href="#step-1">Смысл</a>
+      <a href="#step-2">Возможности</a>
+      <a href="#step-3">Вдолгую</a>
+      <a href="#step-4">Состояние</a>
+      <a href="#step-5">Действия</a>
+      <a href="#summary">Итоги</a>
+    </div>
+    <a class="top-cta" href="#save">Мои ответы</a>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="read-bar"></div></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <span class="eyebrow">Психология и осознанные привычки</span>
+    <h1>Почему для одних изменений мы находим силы и время, а для других — нет</h1>
+    <p class="hero-sub">Как превращать «я хочу» в реальные изменения: на примере моего пути к чистому питанию без ограничений и срывов.</p>
+    <div class="hero-meta">
+      <a class="btn-primary" href="#intro">Читать статью <span>↓</span></a>
+      <span class="meta-note">10 минут чтения · 5 практик</span>
+    </div>
+  </div>
+  <figure class="photo-frame portrait">
+    <img src="img/hero.jpg" alt="Эстетичный спокойный кадр в светлых тонах" onerror="this.parentElement.classList.add('is-empty')">
+    <div class="photo-placeholder">
+      <span>Обложка статьи</span>
+      <small>Положите фото в папку img/hero.jpg</small>
+    </div>
+  </figure>
+</header>
+
+<main class="container">
+
+  <!-- ВСТУПЛЕНИЕ -->
+  <section class="section reveal" id="intro">
+    <div class="section-head">
+      <span class="section-num">Вступление</span>
+      <h2>Желание — это только начало</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Наверняка у вас есть что-то, что давно хочется изменить, особенно в новогодний период: начать регулярно заниматься спортом, привести тело в красивую форму, пересмотреть питание, увеличить доход, развивать блог, уехать на зимовку в тёплую страну, сменить профессию, построить здоровые отношения или уделять больше времени себе.</p>
+      <p>Многие из вас уже составляли планы, изучали, как правильно ставить цели, покупали книги, обучения на эту тему и начинали новую жизнь с понедельника.</p>
+      <p>Мы можем достигать одних целей, но годами откладывать другие, возвращаться к привычному образу жизни и так и не получать желаемого результата.</p>
+      <blockquote class="editorial-quote">Почему так происходит?</blockquote>
+      <p>Иногда мы сталкиваемся с внутренним конфликтом: одна часть нас хочет перемен, а другая словно сопротивляется им. И дело не всегда в нехватке дисциплины или мотивации. Возможно, мы пока не до конца понимаем, зачем нам нужны эти изменения, не видим подходящего способа их внедрить или сталкиваемся с препятствиями, которые перевешивают желание получить результат.</p>
+      <p>Поэтому вместо того, чтобы заставлять себя действовать, полезно понять, что на самом деле стоит за этим «хочу, но не делаю».</p>
+      <p class="lead">Для устойчивых изменений недостаточно просто захотеть результата.</p>
+      <p>В этой статье я на своем примере питания — первой сферы, где мне удалось последовательно перестроить образ жизни и заняться наконец здоровьем, — покажу, что помогает превратить желание в реальные шаги.</p>
+      <p>Раньше мне было очень сложно себя заставить. Сейчас это даётся легко: со стороны говорят, что у меня железная дисциплина, но сама я так не ощущаю, так как истоки изменений были совсем не в ней.</p>
+      <p>Я поделюсь тем, что помогло мне пройти этот путь без откатов вот уже больше 4 лет, и как здоровое питание стало моим образом жизни, а не ограничением, какие принципы работают для любых целей, и дам практические коучинговые вопросы. Они помогут вам превратить собственные «я хочу» в осознанные решения и действия.</p>
+    </div>
+  </section>
+
+  <!-- ШАГ 1 -->
+  <section class="section reveal" id="step-1">
+    <div class="section-head">
+      <span class="section-num">Принцип 01</span>
+      <h2>Найти личный смысл, а не просто «правильную» цель</h2>
+    </div>
+    <div class="prose">
+      <p>Одна из причин, почему мы годами откладываем изменения, — мы не понимаем, зачем они нужны именно нам. Когда цель не связана с чем-то действительно важным, ежедневные усилия ради неё легко проигрывают привычным удовольствиям, например, сериалу и другим делам.</p>
+      <p class="lead">Важно понять, ради чего на САМОМ ДЕЛЕ вы хотите перемен.</p>
+      <p>В 2022 году у меня была вполне чёткая цель: увеличить доход, чтобы обустроить только что купленную квартиру и путешествовать.</p>
+      <p>При этом я давно хотела перейти на более здоровое питание, но абстрактное понимание, что это полезно для здоровья и вклад в какое-то далёкое будущее через 20–40 лет, меня не мотивировало. Я не хотела жить в ограничениях и отказываться от любимых вкусняшек здесь и сейчас.</p>
+      <p>Тогда, чтобы прийти к финансовой цели, я пошла работать со специалистом над своим уровнем энергии, эмоциональной устойчивостью и мышлением. Я уже тогда понимала: то, как мы себя чувствуем и во что верим, напрямую влияет на наши действия — а значит, и на доход. Но ещё не осознавала, как сильно эта работа изменит моё отношение к себе, здоровью и образу жизни в целом.</p>
+      <p>Специалист предложил мне пересмотреть рацион на время нашей работы: убрать сладости, молочку, рафинированную муку, ультрапереработанную еду, особенно полностью убрать алкоголь — даже каплю, даже по праздникам.</p>
+      <p>Поначалу мой мозг сломался:</p>
+      <blockquote class="editorial-quote">«А что тогда есть, раз почти всё привычное нельзя?»</blockquote>
+      <p>Пришлось буквально переучивать себя на новые продукты и блюда, и это было непросто. Но при этом мне стало интересно искать замены привычным блюдам, открывать продукты, о которых раньше даже не слышала, и экспериментировать с рецептами. Увидела, что можно готовить привычные блюда, но из продуктов, богатых нутриентами, и получается так же вкусно.</p>
+
+      <figure class="editorial-figure">
+        <div class="photo-frame landscape">
+          <img src="img/products.jpg" alt="Эстетичная раскладка свежих натуральных продуктов" onerror="this.parentElement.classList.add('is-empty')">
+          <div class="photo-placeholder">
+            <span>Натуральные продукты</span>
+            <small>Положите фото с Pinterest в папку img/products.jpg</small>
+          </div>
+        </div>
+        <figcaption class="photo-caption"><span>01 / Новые продукты</span><span>Богатые нутриентами</span></figcaption>
+      </figure>
+
+      <div class="note-card sand">
+        <span class="note-label">Представьте на секунду</span>
+        <p>А теперь представьте: о чём вы больше всего мечтаете? Если бы вам сказали, что вы получите миллион или ваша большая мечта точно исполнится, но для этого нужно изменить рацион на более здоровый (или сделать что-то другое, что вам важно, но вы постоянно откладываете), вы бы согласились?</p>
+      </div>
+
+      <p class="lead">И вот почему мне впервые не пришлось заставлять себя.</p>
+      <p>Ещё до начала такого питания в моей голове появилась связка: чтобы больше зарабатывать, мне нужно лучше себя чувствовать, иметь больше энергии и ясности ума, а для этого — пересмотреть питание и привычки.</p>
+      <p>И именно поэтому питание стало для меня не ограничением, а одним из инструментов на пути к этой цели. Я чётко понимала, ради чего пробую новый подход. Рядом были специалист и единомышленники, а сам процесс настолько увлёк меня, что мне даже стало интересно читать составы продуктов, которые мы обычно покупаем. И я тут знатно обалдела от того, что мы едим.</p>
+      <p>Кстати, сразу подтянулась и ежедневная йога, которая до сих пор со мной уже 4 года, хотя раньше тоже вообще не могла заставить себя заниматься телом.</p>
+
+      <div class="note-card">
+        <span class="note-label">Спойлер</span>
+        <p>Благодаря такой комплексной работе со специалистом над мышлением, телом и питанием, а также переезду в новую квартиру, моё состояние действительно изменилось: появилось больше энергии, улучшилось самочувствие, а доход в тот период не просто разово подрос — он вышел на стабильный ежемесячный рост. Бонусом, к моему удивлению, прошли боли во время цикла, которые мучили меня с самого подросткового возраста, ушли отёки, лишние 5 кг и целлюлит.</p>
+      </div>
+
+      <p>Важно отметить, что маркетинговая стратегия не поменялась, поменялась я сама. Я не могу сказать, что именно питание стало причиной финансового роста. Но оно было частью изменений, которые я тогда внедряла, и помогало мне лучше себя чувствовать.</p>
+
+      <p class="lead">Этот опыт показал мне: иногда гораздо легче начать менять привычку, когда понимаешь, КАК она связана с тем, ЧЕГО ты ДЕЙСТВИТЕЛЬНО хочешь.</p>
+      <p>Поэтому вместо абстрактного «мне нужно правильно питаться» можно спросить себя: <b>«Что я хочу получить благодаря этому изменению?»</b></p>
+      <p>Здоровье? А зачем вам здоровье?</p>
+      <p>Мозг не всегда «покупает» абстрактное здоровье — ему понятны конкретные ощущения, возможности и эмоции, которые это здоровье открывает. Поэтому копаем дальше:</p>
+      <ul class="editorial-list">
+        <li>Больше энергии? А зачем вам энергия?</li>
+        <li>Чтобы больше зарабатывать? А зачем вам эти деньги?</li>
+        <li>Путешествовать, заниматься любимым делом, чувствовать свободу, помогать близким? А зачем вам это?</li>
+      </ul>
+
+      <p>А может, вам нужно здоровье ради долголетия? Но зачем оно именно вам?</p>
+      <ul class="editorial-list">
+        <li>Чтобы жить как можно дольше, потому что искренне любите эту жизнь.</li>
+        <li>Быть в красивом теле и в 60+ лет.</li>
+        <li>Успеть запустить несколько бизнесов, создать что-то важное для людей.</li>
+        <li>А может, слетать в космос или дождаться изобретения машины времени?)</li>
+      </ul>
+
+      <p>В психологии этот процесс связан с прояснением личных ценностей и внутренней мотивации. Задавайте себе этот вопрос по цепочке 5, 7, 10 раз — до тех пор, пока не упрётесь в то, что действительно важно сейчас именно ВАМ. В то, от чего внутри появляются мурашки.</p>
+
+      <div class="note-card sand">
+        <span class="note-label">Как это работает на реальном примере</span>
+        <div class="why-chain" aria-label="Цепочка вопросов Зачем">
+          <div class="why-step">
+            <span class="why-tag">01 · Цель</span>
+            <p>Увеличить доход</p>
+          </div>
+          <div class="why-step">
+            <span class="why-tag">02 · Зачем?</span>
+            <p>Закрыть долги, создать подушку, повысить уровень жизни</p>
+          </div>
+          <div class="why-step">
+            <span class="why-tag">03 · Зачем?</span>
+            <p>Путешествовать, вкладываться в тело, выйти на условную пенсию в 35–40 и заниматься семьёй и тем, к чему лежит душа</p>
+          </div>
+          <div class="why-step final-step">
+            <span class="why-tag">04 · Истинный смысл</span>
+            <p>Жить размеренно, чувствовать спокойствие и получать яркие эмоции от жизни</p>
+          </div>
+        </div>
+        <p style="margin-top:6px">И тут происходит интересное: оказывается, за целью «больше зарабатывать» стоят не только деньги, но и то состояние, которое вы хотите благодаря им получить: спокойствие, свобода, радость, возможность заниматься любимым делом.</p>
+      </div>
+
+      <p>Но кое-что из этого уже доступно вам ПРЯМО СЕЙЧАС. Необязательно ждать определённого дохода или «пенсии в 35–40», чтобы разрешить себе больше спокойствия, свободы и радости.</p>
+      <p>Здесь важно разделить цель-состояние и цель-инструмент:</p>
+      <div class="duo-grid">
+        <div class="duo-card">
+          <span class="duo-kicker">Цель-состояние</span>
+          <h3>Состояние можно создавать уже сейчас</h3>
+          <p>Например, если вам хочется спокойствия, можно перестать заполнять каждую свободную минуту делами, замедлиться, погулять в парке и просто побыть наедине с собой.</p>
+        </div>
+        <div class="duo-card tool">
+          <span class="duo-kicker">Цель-инструмент</span>
+          <h3>Деньги остаются инструментом для больших возможностей и безопасности</h3>
+          <p>Прогулка в парке бесплатна, но закрыть долги, создать финансовую подушку и показать детям океан без денег не получится.</p>
+        </div>
+      </div>
+
+      <p>Когда вы понимаете, что можете получать часть желаемого уже сейчас: спокойствие, счастье, цель «больше зарабатывать» перестаёт быть единственным условием вашего благополучия. Вы не откладываете жизнь на потом, но и не отказываетесь от того, к чему хотите прийти. А заработать деньги становится взрослой задачей и инструментом.</p>
+      <p>По пути может выясниться и другое: цель вообще не ваша, вы просто скопировали её у кого-то или вам её навязали. Тогда станет понятно, почему на неё вечно не хватает силы воли.</p>
+      <p class="lead">Что именно ВАС мотивирует?</p>
+      <blockquote class="editorial-quote">Чем честнее и яснее ваш личный смысл, тем проще принимать ежедневные решения.</blockquote>
+
+      <div class="workbook">
+        <div class="wb-head">
+          <span class="wb-title">Практика 01</span>
+          <span class="wb-meta">Автосохранение</span>
+        </div>
+        <div class="field">
+          <label for="q-meaning">Что я хочу изменить в своей жизни? Зачем? И что мне даст этот результат?</label>
+          <textarea id="q-meaning" data-save data-section="01. Личный смысл" placeholder="Попробуйте задать себе вопрос «а зачем?» минимум 3–4 раза подряд, пока не почувствуете, что вот оно — то самое желание..."></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШАГ 2 -->
+  <section class="section reveal" id="step-2">
+    <div class="section-head">
+      <span class="section-num">Принцип 02</span>
+      <h2>Расширяйте представление о возможностях</h2>
+    </div>
+    <div class="prose">
+      <p>Когда я только начинала менять питание, мне казалось, что здоровый рацион — это постоянный отказ от привычной еды. Мне действительно было сложно понять, чем её заменить.</p>
+      <p>Но со временем я обнаружила совершенно другую сторону.</p>
+
+      <div class="text-photo-split">
+        <div class="text-photo-copy">
+          <p>Когда люди видят мой рацион, им иногда кажется, что я себя во многом ограничиваю и сижу на какой-то строгой диете. Ведь я не ем многие продукты, которые для большинства являются привычными. Но за эти годы моё питание стало намного разнообразнее, чем раньше. И даже разнообразнее, чем у многих людей, которые считают себя всеядными и уверены, что ни в чём себя не ограничивают.</p>
+          <p>Получается интересный парадокс: люди, которые считают моё питание ограниченным, зачастую сами едят гораздо менее разнообразно просто потому, что привыкли к определённому набору продуктов. Мы можем годами покупать одни и те же продукты, готовить знакомые блюда и даже не подозревать, сколько других вариантов существует — не только вкусных, но и полезных.</p>
+        </div>
+        <figure style="margin:0">
+          <div class="photo-frame portrait">
+            <img src="img/my-food.jpg" alt="Примеры моего рациона и блюд" onerror="this.parentElement.classList.add('is-empty')">
+            <div class="photo-placeholder">
+              <span>Мой рацион</span>
+              <small>Положите ваше фото в папку img/my-food.jpg</small>
+            </div>
+          </div>
+          <figcaption class="photo-caption stacked">
+            <span class="cap-top"><span>Мой рацион</span><span>~30 г белка</span></span>
+            <span class="cap-body">Селен, кальций, магний, цинк, железо.<br>Омега-3, витамины B, C, K и клетчатка.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="text-photo-split photo-left">
+        <figure style="margin:0">
+          <div class="photo-frame portrait">
+            <img src="img/dessert.jpg" alt="Полезный десерт за 5 минут без сахара из авокадо и семян чиа" onerror="this.parentElement.classList.add('is-empty')">
+            <div class="photo-placeholder">
+              <span>Десерт за 5 минут</span>
+              <small>Положите фото десерта в папку img/dessert.jpg</small>
+            </div>
+          </div>
+          <figcaption class="photo-caption stacked">
+            <span class="cap-top"><span>5 минут</span><span>Без сахара</span></span>
+            <span class="cap-body">Омега-3, кальций, магний, цинк, железо.<br>Мягкий гликемический отклик и клетчатка.</span>
+          </figcaption>
+        </figure>
+        <div class="text-photo-copy">
+          <p>Например, мука из цельного нута прекрасно подходит для приготовления на удивление сладких десертов или вкусных оладушек. При этом она содержит около 20–23 г белка на 100 г. А если знать, какие подходящие ингредиенты добавить, можно получить не просто сладкое блюдо, а питательный приём пищи с белками, полезными жирами и клетчаткой, а также железом, магнием, цинком и другими важными нутриентами.</p>
+        </div>
+      </div>
+      <p>Когда мы пробуем что-то новое, оно не всегда сразу может показаться вкусным. Но иногда дело не в том, что продукт нам не нравится, а в том, что мы просто к нему не привыкли. Это как с оливками, которые в детстве большинство не любит, а с возрастом начинает любить. Да, не любой продукт обязательно понравится, даже если пробовать его достаточно долго.</p>
+      <p>Но чаще всего именно наши пищевые привычки формируют представление о том, что нормально, вкусно, сытно и привычно. Представьте: если бы в вашей семье с самого вашего рождения было много овощей, зелени, бобовых, полезных жиров и вас изначально научили бы готовить, например, оладьи на нутовой муке, тянуло бы вас так сильно сейчас на рафинированную пшеничную?</p>
+      <p>На восприятие вкуса часто влияет прошлый опыт и то, к каким продуктам мы привыкли. С точки зрения психологии, это можно объяснить и нашими убеждениями: если мы заранее думаем, что «здоровая еда — это невкусно», мозг с большей вероятностью именно так её и оценит.</p>
+      <p>И этот же принцип работает в любых других целях. Наши устоявшиеся представления о том, что возможно, сложно или нам недоступно, незаметно сужают выбор.</p>
+
+      <p class="vertical-accent">Поэтому один из важных критериев достижения целей — работа с ограничивающими убеждениями: иногда нужно выйти за рамки привычного и попробовать действовать иначе.</p>
+
+      <p>Человек может прекрасно понимать, зачем ему заниматься спортом, хорошо питаться, искренне хотеть привести себя в форму, но годами откладывать тренировки. Или же вести блог, сменить профессию, уйти из отношений, где плохо, но желание могут перевешивать тревога, страх неудачи или даже успеха, перфекционизм, страх осуждения окружающих, отсутствие необходимых навыков или уверенности в себе.</p>
+      <p>Поэтому важно не только понять, чего вы хотите и зачем, но и разобраться, что именно мешает вам двигаться к этому. Иногда, чтобы начать действовать, нужно сначала поработать со своими страхами, убеждениями или освоить навыки, которых пока не хватает.</p>
+
+      <p class="lead" style="margin-top:8px">Что меняет наше отношение к цели? За четыре года изменилось не только моё питание, но и отношение к нему.</p>
+
+      <div class="compare-grid">
+        <div class="compare-col was">
+          <h3>Раньше</h3>
+          <ul>
+            <li>Здоровое питание казалось невкусным и сложным.</li>
+            <li>Привычная еда казалась самым привлекательным вариантом.</li>
+            <li>Нужно было себя заставлять.</li>
+          </ul>
+        </div>
+        <div class="compare-col now">
+          <h3>Сейчас</h3>
+          <ul>
+            <li>Я знаю множество вкусных и богатых на нутриенты блюд и сочетаний.</li>
+            <li>Мне интересно пробовать новое.</li>
+            <li>Я сама хочу так питаться — мне нравится этот образ жизни.</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="editorial-quote">Изменения не обязательно должны делать нашу жизнь у&#x0301;же и строже. Иногда они, наоборот, делают её богаче и разнообразнее.</blockquote>
+      <p>Это можно перенести и на другие сферы: развитие не обязательно означает больше обязанностей, рост дохода — больше работы, забота о теле — больше запретов.</p>
+      <p>И здесь для меня принципиальная разница: можно годами заставлять себя придерживаться правил, а можно постепенно прийти к образу жизни, который действительно нравится и воспринимается не как ограничение, а как расширение возможностей.</p>
+      <p>То же самое происходит с другими целями. Например, человек может хотеть увеличить доход и считать, что для этого нужно просто работать ещё больше. Но, возможно, ему стоит пересмотреть стоимость своих услуг, научиться делегировать или освоить новые способы продвижения. А ещё — найти смысл и интерес не только в конечной цели, но и в самом пути.</p>
+      <p>А тот, кто хочет регулярно заниматься спортом, не обязательно должен начинать с интенсивных тренировок. Возможно, ему подойдёт другой формат движения, например танцы или бокс для начала, который будет приносить удовольствие и станет частью повседневной жизни.</p>
+      <p>Похожий принцип я сейчас применяю и к развитию блога. Раньше Reels казались мне сложными: нужно придумывать темы, сценарии, снимать и монтировать. Поэтому я откладывала их 4 года. Но сейчас осознала, что если буду делать всё самостоятельно и усложнять каждый этап, то продолжу и дальше откладывать.</p>
+      <p>Поэтому я нашла специалиста, чей подход к ведению блога нравился мне по ценностям: она создавала контент естественно, без необходимости вымучивать каждый ролик. Пошла к ней на практикум с обратной связью и попала в окружение, где участники делятся своими сценариями в чатах и кидают ей на проверку.</p>
+      <p>По её методологии сценарии мне начали даваться легче. Но с монтажом оказалось сложнее. Хотя я знала, как всё делать, на создание красивой картинки уходило слишком много времени. Я поняла, что так быстро выгорю от Reels и снова заброшу блог.</p>
+      <p>Поэтому, зная себя, я решила, что выгоднее будет нанять монтажёра. Так я не просто стала заставлять себя снимать, а организовала процесс, который мне интересен, в котором есть поддержка и дополнительная ответственность — перед монтажёром и за деньги, вложенные в практикум.</p>
+      <p class="lead"><strong>Иногда нас ограничивает не отсутствие возможностей, а привычное представление о том, как именно всё должно происходить.</strong></p>
+      <p class="subtle-italic"><em>Создать условия, в которых будет легче двигаться к цели.</em></p>
+
+      <div class="workbook">
+        <div class="wb-head">
+          <span class="wb-title">Практика 02</span>
+          <span class="wb-meta">Автосохранение</span>
+        </div>
+        <div class="field">
+          <label for="q-path">Как я сейчас представляю путь к своей цели? Что в нём кажется мне сложным, неприятным или неудобным?</label>
+          <textarea id="q-path" data-save data-section="02. Расширение возможностей" placeholder="Опишите всё, что вызывает внутреннее сопротивление..."></textarea>
+        </div>
+        <div class="field">
+          <label for="q-organize">Как можно организовать этот процесс иначе, чтобы он больше соответствовал моему образу жизни?</label>
+          <textarea id="q-organize" data-save data-section="02. Расширение возможностей" placeholder="Как сделать путь мягче, проще, интереснее или делегировать часть нагрузки?"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШАГ 3 -->
+  <section class="section reveal" id="step-3">
+    <div class="section-head">
+      <span class="section-num">Принцип 03</span>
+      <h2>Как сделать так, чтобы не слиться и хотелось продолжать?</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Со временем меняется не только наш образ жизни, но и причины, по которым мы его выбираем.</p>
+      <p>В начале моего пути питание было связано прежде всего с энергией, самочувствием и продуктивностью. Позже я стала замечать бонусом и другие изменения: улучшилось состояние тела, ушёл целлюлит, отёки, снизился вес на 5 кг, который раньше мне не нравился. А ещё я заметила, что впервые за всё время мой менструальный цикл стал идти день в день и я слезла с обезболивающих, без которых я не могла прожить первый день.</p>
+      <p>Всё это усилило мой интерес к здоровью. Я стала глубже изучать тему долголетия и задумываться о том, как сохранить активность и качество жизни с возрастом. Мне хочется быть той самой женщиной в 50, 60 и даже 80+ лет, которая хорошо и естественно выглядит без пластики, ухаживает за собой, легко поднимается в горы, путешествует и занимается любимыми делами.</p>
+
+      <figure class="editorial-figure">
+        <div class="photo-frame landscape">
+          <img src="img/ritual.jpg" alt="Спокойная утренняя эстетика, свет, баланс и забота о себе" onerror="this.parentElement.classList.add('is-empty')">
+          <div class="photo-placeholder">
+            <span>Атмосферный кадр: спокойствие и долголетие</span>
+            <small>Положите фото с Pinterest в папку img/ritual.jpg</small>
+          </div>
+        </div>
+        <figcaption class="photo-caption"><span>03 / Образ жизни</span><span>Забота о себе вдолгую</span></figcaption>
+      </figure>
+
+      <p>Поэтому забота о себе для меня — это не отдельная задача, которую нужно выполнить, а часть образа жизни, который я постепенно выстраиваю и в котором продолжаю узнавать всё больше о здоровье.</p>
+      <p class="lead">Цель может стать отправной точкой, но со временем за ней может открыться гораздо более масштабный смысл.</p>
+      <p>Например, как произошло у меня: желание больше зарабатывать сначала привело к изменениям в питании и образе жизни, а затем — к более глубокому интересу к здоровью и физической активности. А теперь мне хочется иметь собственный дом с садом и огородом, в котором буду выращивать свои органические зелень, овощи и ягоды.</p>
+      <p>У кого-то желание похудеть может привести к интересу к здоровью и заботе о себе. Желание больше зарабатывать — к делу мечты или интересу к психологии. Желание вести блог — к поиску собственного голоса, развитию экспертности, смене профессии и возможности делиться тем, что действительно важно.</p>
+      <blockquote class="editorial-quote">Когда мы понимаем, какую жизнь хотим построить, отдельные изменения перестают восприниматься как случайные задачи.</blockquote>
+
+      <div class="workbook">
+        <div class="wb-head">
+          <span class="wb-title">Практика 03</span>
+          <span class="wb-meta">Автосохранение</span>
+        </div>
+        <div class="field">
+          <label for="q-future">Представьте, что вы достигли желаемого. Что изменится в вашей жизни? Что вы сможете делать, чувствовать и получать? И что дальше?</label>
+          <textarea id="q-future" data-save data-section="03. Смысл вдолгую" placeholder="Опишите своё состояние, утро, окружение и ощущения в этой точке..."></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШАГ 4 -->
+  <section class="section reveal" id="step-4">
+    <div class="section-head">
+      <span class="section-num">Принцип 04</span>
+      <h2>Физическое состояние и самочувствие</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Иногда мы откладываем изменения не потому, что не хотим их или не понимаем, зачем они нам нужны, а потому, что у нас просто не хватает на них сил и энергии.</p>
+      <p>Даже если вы разобрались со своей мотивацией, пересмотрели убеждения и понимаете, чего хотите, ваше физическое и психологическое состояние имеет важное значение для того, чтобы у вас всё получилось.</p>
+      <p>Дефицит сна, недостаток витаминов и минералов (поэтому важно проходить чек-апы), постоянное напряжение и фоновый стресс могут влиять на то, как мы думаем, принимаем решения, взаимодействуем с людьми и, соответственно, двигаемся к своим целям.</p>
+      <p class="vertical-accent">Я уже упоминала это в первом пункте, когда рассказывала о том, что послужило толчком к моему финансовому росту. Но хочу отдельно подчеркнуть: состояние — это не второстепенный фактор, который можно оставить на потом. Его важно учитывать наравне с остальными условиями достижения целей.</p>
+
+      <div class="workbook">
+        <div class="wb-head">
+          <span class="wb-title">Практика 04 · Оценка состояния</span>
+          <span class="wb-meta">Автосохранение</span>
+        </div>
+        <p class="wb-intro">Прежде чем планировать новые изменения, оцените своё текущее состояние:</p>
+        <ol class="wb-questions">
+          <li>От 1 до 10, как вы оцениваете свой уровень энергии в течение дня? Хватает ли вам сил на работу, личную жизнь и то, что вы хотите делать для себя?</li>
+          <li>Сколько часов вы сейчас спите? Высыпаетесь ли?</li>
+          <li>Есть ли проблемы со здоровьем или самочувствием, которые вы давно откладываете и на которые пора обратить внимание? Как давно проходили вы расширенный чек-ап, а также проверяли уровень витаминов и минералов?</li>
+          <li>Есть ли у вас накопленные дела, которые забирают много сил или вызывают постоянное напряжение, тревогу или стресс?</li>
+          <li>Что вы можете сделать уже сейчас, чтобы поддержать своё состояние и добавить себе энергии?</li>
+        </ol>
+        <div class="field">
+          <label for="q-state">Оценка моего текущего состояния (ответы на вопросы 1–5)</label>
+          <textarea id="q-state" class="tall" data-save data-section="04. Физическое состояние и самочувствие" placeholder="Запишите ответы по пунктам 1–5 — честно, для себя..."></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШАГ 5 -->
+  <section class="section reveal" id="step-5">
+    <div class="section-head">
+      <span class="section-num">Принцип 05</span>
+      <h2>От понимания к первым действиям</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Теперь, когда вы лучше понимаете свою мотивацию и видите разные способы достижения цели, важно ПРИНЯТЬ РЕШЕНИЕ и следовать ему — то есть перейти к конкретным действиям.</p>
+      <p>Но важно понимать: даже если вы прекрасно знаете, зачем вам изменения, этого не всегда достаточно, чтобы начать действовать.</p>
+      <p>Вы можете прекрасно понимать, зачем вам заниматься спортом, хорошо питаться, искренне хотеть привести себя в форму, но годами откладывать тренировки. Или хотеть вести блог, сменить профессию, уйти из отношений, в которых вам плохо, но не решаться на изменения. Потому что желание могут перевешивать тревога, страх неудачи или даже успеха, перфекционизм, страх осуждения окружающих, отсутствие необходимых навыков или уверенности в себе.</p>
+      <p>Поэтому важно не только понять, чего вы хотите и зачем, но и разобраться, что именно мешает вам двигаться к этому. Иногда, чтобы начать действовать, нужно сначала поработать со своими страхами и убеждениями или освоить навыки, которых пока не хватает.</p>
+
+      <div class="workbook">
+        <div class="wb-head">
+          <span class="wb-title">Итоговая практика</span>
+          <span class="wb-meta">Автосохранение</span>
+        </div>
+        <div class="wb-intro">
+          <p>Для начала представьте, как будет выглядеть результат, к которому вы хотите прийти. По каким критериям вы поймёте, что достигли его?</p>
+          <p>А затем переходим к действиям.</p>
+        </div>
+
+        <div class="field">
+          <label for="q-step1">1. Какой первый небольшой шаг я могу сделать для достижения своей цели?</label>
+          <p class="field-hint">Не нужно сразу менять всю жизнь. Выберите одно конкретное маленькое действие, которое вы можете выполнить в ближайшее время.</p>
+          <textarea id="q-step1" data-save data-section="05. Итоговая практика"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="q-step2">2. Что мне понадобится, чтобы его выполнить?</label>
+          <textarea id="q-step2" data-save data-section="05. Итоговая практика"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="q-step3">3. Что может помешать мне сделать этот шаг или продолжить движение?</label>
+          <textarea id="q-step3" data-save data-section="05. Итоговая практика"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="q-step4">4. Как я могу справиться с этими препятствиями и поддержать себя?</label>
+          <textarea id="q-step4" data-save data-section="05. Итоговая практика"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="q-step5">5. Когда именно я сделаю первый шаг?</label>
+          <p class="field-hint">Конкретная дата, а может быть и время.</p>
+          <input type="text" id="q-step5" data-save data-section="05. Итоговая практика" placeholder="Например: завтра в 10:00" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="lead" style="margin-top:8px">Важно помнить: задача не в том, чтобы сразу сделать всё идеально, а в том, чтобы начать движение и постепенно найти способ, который будет работать именно в вашей жизни.</p>
+      <p>Не требовать от себя идеального выполнения плана. Если что-то не получилось, это не значит, что всё испортилось и теперь нужно начинать заново с понедельника. Лучше разобраться, что помешало, и при необходимости пересмотреть свой подход.</p>
+      <p>Например, если мне очень захочется шаурму, я пойду и съем её. Но за эти годы мои пищевые привычки изменились, я понимаю, зачем всё это делаю, и поэтому мне самой уже гораздо реже хочется пиццы или шаурмы. Есть продукты, от которых я отказалась насовсем уже больше четырёх лет назад: алкоголь, кола, чипсы, колбасы. Не потому, что запрещаю себе их, а потому, что мне просто стало невкусно.</p>
+      <p>Но если однажды мне захочется выпить бокал вина на берегу Мальдив или в Италии, я не буду воспринимать это как срыв или повод отказаться от своего образа жизни. Один такой эпизод не отменит всех остальных решений, которые я принимаю в пользу своего здоровья.</p>
+      <p class="vertical-accent">То же самое работает и с другими целями. Один пропуск тренировки не перечёркивает ваши усилия, один неудачный день не отменяет прогресс. Важно не идеальное следование плану, а способность возвращаться к тому, что для вас важно, и продолжать движение.</p>
+    </div>
+  </section>
+
+  <!-- КЛЮЧЕВЫЕ ВЫВОДЫ -->
+  <section class="section reveal" id="summary">
+    <div class="section-head">
+      <span class="section-num">Итоги</span>
+      <h2>Ключевые выводы</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">На собственном опыте и в работе с клиентами на коуч-сессиях я вижу несколько важных вещей, которые помогают достигать целей:</p>
+
+      <div class="bento">
+        <article class="bento-card">
+          <span class="bento-num">01</span>
+          <h3>Понимать личный смысл</h3>
+          <p>Важно понимать, зачем вам нужны изменения и какое значение они имеют именно для вас.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-num">02</span>
+          <h3>Расширять привычные представления</h3>
+          <p>Иногда мы заранее считаем путь к цели сложным, неприятным или неудобным, хотя можем найти другой способ.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-num">03</span>
+          <h3>Искать интерес в процессе</h3>
+          <p>Новые привычки могут стать не очередной обязанностью, а частью жизни, которая действительно нравится.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-num">04</span>
+          <h3>Создавать подходящие условия</h3>
+          <p>Знания, навыки, поддержка, окружение и организация процесса помогают перейти от намерения к действиям. Как вы могли заметить, на пути к моим целям мне всегда помогали люди, которые уже прошли тот путь, на который я только вступала. Так было и с питанием, и с развитием блога.</p>
+        </article>
+        <article class="bento-card">
+          <span class="bento-num">05</span>
+          <h3>Заботиться о своём состоянии</h3>
+          <p>Физическое и психологическое здоровье, сон, питание, уровень стресса и внутренние препятствия тоже влияют на нашу способность действовать.</p>
+        </article>
+        <article class="bento-card tinted">
+          <span class="bento-num">06</span>
+          <h3>Думать о долгосрочной перспективе</h3>
+          <p>Важно не только получить результат, но и постепенно выстроить образ жизни, который захочется поддерживать.</p>
+        </article>
+      </div>
+
+      <p>Мой опыт и работа с клиентами показали, что за привычным «я хочу, но не делаю» могут стоять разные причины: неясная мотивация, внутренние противоречия, страхи, ограничивающие представления или неподходящая стратегия. А иногда для движения к цели нам просто не хватает базы: полноценного сна, витаминов D и B12 или достаточного уровня ферритина. И тогда важно не просто требовать от себя большего, а разобраться, что именно мешает и какой другой путь можно выбрать.</p>
+      <blockquote class="editorial-quote">Потому что важно не просто достигнуть очередной цели, а создать жизнь, в которой вам действительно хочется жить.</blockquote>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ И БЛОГ -->
+  <section class="outro reveal" id="blog">
+    <figure class="editorial-figure" style="margin:0 0 8px">
+      <div class="photo-frame landscape" style="aspect-ratio:4/3">
+        <img src="img/lifestyle.jpg" style="object-position:50% 82%" alt="Спокойный отдых с видом на горы и море" onerror="this.parentElement.classList.add('is-empty')">
+        <div class="photo-placeholder">
+          <span>Финальный атмосферный кадр</span>
+          <small>Положите фото с Pinterest в папку img/lifestyle.jpg</small>
+        </div>
+      </div>
+    </figure>
+
+    <h2 class="outro-title">Жизнь, в которой действительно хочется жить</h2>
+    <p style="color:var(--ink-soft)">В блоге я делюсь тем, как выстраиваю эту жизнь сама: работаю над здоровьем, мышлением, отношениями и финансовой самостоятельностью, исследую психологию и делюсь тем, что помогает мне лучше понимать себя и двигаться к своим целям.</p>
+
+    <nav class="socials" aria-label="Социальные сети">
+      <a class="social-btn tg" href="https://t.me/tativitkoo" target="_blank" rel="noopener">
+        <span>Telegram-канал</span>
+        <span>→</span>
+      </a>
+      <a class="social-btn ig" href="https://www.instagram.com/tati.vitko?evlk=cjZjYnllZ2VocjZv" target="_blank" rel="noopener">
+        <span>Instagram</span>
+        <span>→</span>
+      </a>
+    </nav>
+  </section>
+
+  <!-- ЭКСПОРТ ОТВЕТОВ В САМОМ КОНЦЕ -->
+  <section class="section reveal" id="save" style="padding-top:clamp(44px,6vw,68px)">
+    <div class="export-card">
+      <span class="section-num">Личная копия</span>
+      <h2>Сохраните свои ответы в заметки</h2>
+      <p style="font-size:.94rem;color:var(--ink-soft)">Все ваши записи хранятся только в этом браузере. Нажмите на кнопку ниже — вопросы и ваши ответы соберутся в аккуратный структурированный текст. Вставьте их в «Заметки» на телефоне или в «Избранное» в Telegram.</p>
+      <div class="export-actions">
+        <button class="btn-copy" id="copy-answers" type="button">Скопировать ответы</button>
+        <button class="btn-ghost" id="clear-answers" type="button">Очистить поля</button>
+      </div>
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      <textarea id="copy-fallback" class="copy-fallback" readonly hidden aria-label="Ваши ответы"></textarea>
+    </div>
+
+    <footer>
+      <span>@tati.vitko</span>
+      <span>Коуч, психолог-консультант</span>
+    </footer>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var PREFIX = "tativitko-ql-v2-";
+
+  function getStore(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function setStore(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function delStore(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  // Прогресс чтения
+  var bar = document.getElementById("read-bar");
+  function syncProgress(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    bar.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", syncProgress, {passive:true});
+  window.addEventListener("resize", syncProgress, {passive:true});
+  syncProgress();
+
+  // Плавное появление секций
+  var reveals = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.08, rootMargin:"0px 0px -32px 0px"});
+    reveals.forEach(function(el){ io.observe(el); });
+  }else{
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  // Автосохранение ответов
+  var fields = document.querySelectorAll("[data-save]");
+  fields.forEach(function(el){
+    var val = getStore(PREFIX + el.id);
+    if(val !== null) el.value = val;
+    el.addEventListener("input", function(){
+      setStore(PREFIX + el.id, el.value);
+    });
+  });
+
+  // Сбор текста для заметок
+  function buildNotes(){
+    var out = [
+      "МОИ ОТВЕТЫ",
+      "Почему для одних изменений мы находим силы и время, а для других — нет",
+      ""
+    ];
+    var lastSec = "";
+    fields.forEach(function(el){
+      var sec = el.dataset.section || "";
+      if(sec && sec !== lastSec){
+        if(lastSec) out.push("");
+        out.push("— " + sec + " —");
+        lastSec = sec;
+      }
+      var lab = document.querySelector('label[for="' + el.id + '"]');
+      var q = lab ? lab.textContent.trim() : el.id;
+      var a = el.value.trim() || "—";
+      out.push(q);
+      out.push("Ответ: " + a);
+      out.push("");
+    });
+    return out.join("\n").trim();
+  }
+
+  var copyBtn = document.getElementById("copy-answers");
+  var clearBtn = document.getElementById("clear-answers");
+  var statusEl = document.getElementById("copy-status");
+  var fallbackEl = document.getElementById("copy-fallback");
+
+  function fallbackCopy(text){
+    fallbackEl.hidden = false;
+    fallbackEl.value = text;
+    fallbackEl.focus();
+    fallbackEl.select();
+    try{
+      if(document.execCommand("copy")){
+        fallbackEl.hidden = true;
+        statusEl.textContent = "Скопировано — теперь вставьте ответы в «Заметки».";
+        return;
+      }
+    }catch(e){}
+    statusEl.textContent = "Ответы собраны ниже — выделите и скопируйте их вручную.";
+  }
+
+  copyBtn.addEventListener("click", function(){
+    var text = buildNotes();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        fallbackEl.hidden = true;
+        statusEl.textContent = "Скопировано — теперь вставьте ответы в «Заметки».";
+      }, function(){
+        fallbackCopy(text);
+      });
+    }else{
+      fallbackCopy(text);
+    }
+  });
+
+  clearBtn.addEventListener("click", function(){
+    if(!confirm("Очистить все вписанные ответы?")) return;
+    fields.forEach(function(el){
+      el.value = "";
+      delStore(PREFIX + el.id);
+    });
+    fallbackEl.hidden = true;
+    fallbackEl.value = "";
+    statusEl.textContent = "Поля очищены.";
+  });
+})();
+</script>
+</body>
+</html>
