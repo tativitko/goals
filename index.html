@@ -10,9 +10,6 @@
 <meta property="og:description" content="Как превращать «я хочу» в реальные изменения: на примере пути к чистому питанию без ограничений и срывов.">
 <meta property="og:url" content="https://tativitko.github.io/goals/">
 <meta property="og:image" content="https://tativitko.github.io/goals/img/og-cover.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F7F5F0'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237D8E7E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +115,11 @@ b,strong{font-weight:500;color:var(--ink)}
   transition:color .2s var(--ease);
 }
 .top-nav a:hover{color:var(--ink)}
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
 .top-cta{
   font-size:.72rem;
   letter-spacing:.12em;
@@ -135,7 +137,147 @@ b,strong{font-weight:500;color:var(--ink)}
   color:var(--bg);
   border-color:var(--ink);
 }
-@media (max-width:960px){.top-nav{display:none}}
+.menu-btn{
+  display:none;
+  appearance:none;
+  background:transparent;
+  border:1px solid var(--hairline-strong);
+  border-radius:999px;
+  width:36px;
+  height:36px;
+  padding:0;
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  color:var(--ink);
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.menu-btn:hover{
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
+}
+.menu-btn svg{
+  width:16px;
+  height:16px;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+}
+@media (max-width:960px){
+  .top-nav{display:none}
+  .menu-btn{display:inline-flex}
+}
+@media (max-width:400px){
+  .top-cta{padding:6px 11px;font-size:.66rem;letter-spacing:.09em}
+  .brand-handle{font-size:.73rem}
+  .brand-role{font-size:.6rem}
+}
+
+/* выдвижное боковое оглавление (мобильная версия) */
+.drawer-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  background:rgba(28,27,25,.36);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s var(--ease);
+}
+.drawer-backdrop.open{
+  opacity:1;
+  pointer-events:auto;
+}
+.drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  z-index:100;
+  width:min(86vw,340px);
+  background:var(--bg);
+  border-left:1px solid var(--hairline-strong);
+  padding:max(22px,env(safe-area-inset-top,0px)) 24px max(28px,env(safe-area-inset-bottom,0px));
+  display:flex;
+  flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .4s var(--ease);
+  overflow-y:auto;
+  box-shadow:-18px 0 44px -20px rgba(28,27,25,.24);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(28,27,25,.42);
+}
+.drawer-title{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:1.55rem;
+  margin:0;
+  color:var(--ink);
+  letter-spacing:-.01em;
+}
+.drawer-close{
+  appearance:none;
+  background:none;
+  border:1px solid var(--hairline-strong);
+  border-radius:999px;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  color:var(--ink);
+  font-size:1.1rem;
+  line-height:1;
+  transition:background .2s,color .2s;
+}
+.drawer-close:hover{background:var(--ink);color:var(--bg)}
+.drawer-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+}
+.drawer-list li{
+  border-bottom:1px solid var(--hairline);
+}
+.drawer-list a{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  padding:15px 0;
+  text-decoration:none;
+  color:var(--ink);
+  font-size:.94rem;
+  line-height:1.4;
+  transition:color .2s var(--ease);
+}
+.drawer-list a:hover{color:var(--sage-deep)}
+.drawer-list .d-num{
+  font-size:.7rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  flex:none;
+}
+.drawer-foot{
+  margin-top:auto;
+  padding-top:22px;
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
 .progress-track{
   position:absolute;
   left:0;
@@ -237,6 +379,7 @@ b,strong{font-weight:500;color:var(--ink)}
   border:1px solid var(--hairline);
 }
 .photo-frame.portrait{aspect-ratio:4/5;border-radius:2px}
+.photo-frame.food-shot{aspect-ratio:2/3;border-radius:2px}
 .photo-frame.landscape{aspect-ratio:16/10;border-radius:2px}
 .photo-frame img{
   width:100%;
@@ -313,7 +456,8 @@ b,strong{font-weight:500;color:var(--ink)}
     grid-template-columns:1fr;
     gap:36px;
   }
-  .photo-frame.portrait{aspect-ratio:4/3}
+  .photo-frame.portrait{aspect-ratio:4/5}
+  .photo-frame.food-shot{aspect-ratio:2/3;max-width:360px;margin-inline:auto}
 }
 
 /* основная колонка */
@@ -331,8 +475,16 @@ b,strong{font-weight:500;color:var(--ink)}
   flex-direction:column;
   gap:14px;
   margin-bottom:34px;
+  padding-top:26px;
   padding-bottom:24px;
+  border-top:1px solid rgba(28,27,25,.38);
   border-bottom:1px solid var(--hairline);
+}
+.editorial-divider{
+  border:none;
+  height:1px;
+  background:rgba(28,27,25,.32);
+  margin:14px 0;
 }
 .section-num{
   font-size:.72rem;
@@ -409,6 +561,51 @@ b,strong{font-weight:500;color:var(--ink)}
   color:var(--ink);
   font-weight:400;
   line-height:1.68;
+}
+
+/* текстовые акценты */
+.word-accent{
+  font-weight:500;
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-color:var(--sage);
+  text-underline-offset:4px;
+  text-decoration-thickness:1.5px;
+}
+.accent-q{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.06rem;
+  color:var(--ink);
+  font-weight:400;
+}
+.inline-quote{
+  font-style:italic;
+  color:var(--ink);
+}
+
+/* белый прямоугольник для ключевой мысли */
+.white-box{
+  margin:10px 0;
+  padding:24px clamp(20px,4vw,30px);
+  background:var(--surface);
+  border:1px solid var(--hairline-strong);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  color:var(--ink);
+  line-height:1.68;
+}
+.white-box .wb-label{
+  font-size:.7rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#866f55;
+  font-weight:500;
+}
+.white-box p{
+  font-weight:400;
+  color:var(--ink);
 }
 
 /* мягкий курсивный акцент */
@@ -911,10 +1108,38 @@ footer{
       <a href="#step-5">Действия</a>
       <a href="#summary">Итоги</a>
     </div>
-    <a class="top-cta" href="#save">Мои ответы</a>
+    <div class="top-actions">
+      <a class="top-cta" href="#save">Мои ответы</a>
+      <button class="menu-btn" id="menu-open" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <line x1="3" y1="5.5" x2="17" y2="5.5"/>
+          <line x1="3" y1="10" x2="17" y2="10"/>
+          <line x1="3" y1="14.5" x2="17" y2="14.5"/>
+        </svg>
+      </button>
+    </div>
   </div>
   <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="read-bar"></div></div>
 </nav>
+
+<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+<aside class="drawer" id="mobile-drawer" aria-label="Оглавление статьи" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 class="drawer-title">Оглавление</h2>
+    <button class="drawer-close" id="menu-close" type="button" aria-label="Закрыть оглавление">×</button>
+  </div>
+  <ul class="drawer-list">
+    <li><a href="#intro"><span>Желание — это только начало</span><span class="d-num">Вступление</span></a></li>
+    <li><a href="#step-1"><span>Найти личный смысл</span><span class="d-num">01</span></a></li>
+    <li><a href="#step-2"><span>Расширяйте возможности</span><span class="d-num">02</span></a></li>
+    <li><a href="#step-3"><span>Как не слиться вдолгую</span><span class="d-num">03</span></a></li>
+    <li><a href="#step-4"><span>Состояние и самочувствие</span><span class="d-num">04</span></a></li>
+    <li><a href="#step-5"><span>От понимания к действиям</span><span class="d-num">05</span></a></li>
+    <li><a href="#summary"><span>Ключевые выводы</span><span class="d-num">Итоги</span></a></li>
+    <li><a href="#save"><span>Сохранить ответы в заметки</span><span class="d-num">Заметки</span></a></li>
+  </ul>
+  <div class="drawer-foot">@tati.vitko · Коуч, психолог-консультант</div>
+</aside>
 
 <header class="hero" id="top">
   <div class="hero-copy">
@@ -972,7 +1197,7 @@ footer{
       <p>Специалист предложил мне пересмотреть рацион на время нашей работы: убрать сладости, молочку, рафинированную муку, ультрапереработанную еду, особенно полностью убрать алкоголь — даже каплю, даже по праздникам.</p>
       <p>Поначалу мой мозг сломался:</p>
       <blockquote class="editorial-quote">«А что тогда есть, раз почти всё привычное нельзя?»</blockquote>
-      <p>Пришлось буквально переучивать себя на новые продукты и блюда, и это было непросто. Но при этом мне стало интересно искать замены привычным блюдам, открывать продукты, о которых раньше даже не слышала, и экспериментировать с рецептами. Увидела, что можно готовить привычные блюда, но из продуктов, богатых нутриентами, и получается так же вкусно.</p>
+      <p>Пришлось буквально переучивать себя на новые продукты и блюда, и это было непросто. Но при этом мне стало <strong class="word-accent">интересно</strong> искать замены привычным блюдам, открывать продукты, о которых раньше даже не слышала, и экспериментировать с рецептами. Увидела, что можно готовить привычные блюда, но из продуктов, богатых нутриентами, и получается так же вкусно.</p>
 
       <figure class="editorial-figure">
         <div class="photo-frame landscape">
@@ -987,11 +1212,11 @@ footer{
 
       <div class="note-card sand">
         <span class="note-label">Представьте на секунду</span>
-        <p>А теперь представьте: о чём вы больше всего мечтаете? Если бы вам сказали, что вы получите миллион или ваша большая мечта точно исполнится, но для этого нужно изменить рацион на более здоровый (или сделать что-то другое, что вам важно, но вы постоянно откладываете), вы бы согласились?</p>
+        <p>О чём вы больше всего мечтаете? Если бы вам сказали, что вы получите миллион или ваша большая мечта точно исполнится, но для этого нужно изменить рацион на более здоровый (или сделать что-то другое, что вам важно, но вы постоянно откладываете), <em class="accent-q">вы бы согласились?</em></p>
       </div>
 
       <p class="lead">И вот почему мне впервые не пришлось заставлять себя.</p>
-      <p>Ещё до начала такого питания в моей голове появилась связка: чтобы больше зарабатывать, мне нужно лучше себя чувствовать, иметь больше энергии и ясности ума, а для этого — пересмотреть питание и привычки.</p>
+      <p>Ещё до начала такого питания в моей голове появилась связка: <em class="inline-quote">«чтобы больше зарабатывать, мне нужно лучше себя чувствовать, иметь больше энергии и ясности ума, а для этого — пересмотреть питание и привычки»</em>.</p>
       <p>И именно поэтому питание стало для меня не ограничением, а одним из инструментов на пути к этой цели. Я чётко понимала, ради чего пробую новый подход. Рядом были специалист и единомышленники, а сам процесс настолько увлёк меня, что мне даже стало интересно читать составы продуктов, которые мы обычно покупаем. И я тут знатно обалдела от того, что мы едим.</p>
       <p>Кстати, сразу подтянулась и ежедневная йога, которая до сих пор со мной уже 4 года, хотя раньше тоже вообще не могла заставить себя заниматься телом.</p>
 
@@ -1002,7 +1227,10 @@ footer{
 
       <p>Важно отметить, что маркетинговая стратегия не поменялась, поменялась я сама. Я не могу сказать, что именно питание стало причиной финансового роста. Но оно было частью изменений, которые я тогда внедряла, и помогало мне лучше себя чувствовать.</p>
 
-      <p class="lead">Этот опыт показал мне: иногда гораздо легче начать менять привычку, когда понимаешь, КАК она связана с тем, ЧЕГО ты ДЕЙСТВИТЕЛЬНО хочешь.</p>
+      <div class="white-box">
+        <span class="wb-label">Этот опыт показал мне:</span>
+        <p>иногда гораздо легче начать менять привычку, когда понимаешь, КАК она связана с тем, ЧЕГО ты ДЕЙСТВИТЕЛЬНО хочешь.</p>
+      </div>
       <p>Поэтому вместо абстрактного «мне нужно правильно питаться» можно спросить себя: <b>«Что я хочу получить благодаря этому изменению?»</b></p>
       <p>Здоровье? А зачем вам здоровье?</p>
       <p>Мозг не всегда «покупает» абстрактное здоровье — ему понятны конкретные ощущения, возможности и эмоции, которые это здоровье открывает. Поэтому копаем дальше:</p>
@@ -1094,7 +1322,7 @@ footer{
           <p>Получается интересный парадокс: люди, которые считают моё питание ограниченным, зачастую сами едят гораздо менее разнообразно просто потому, что привыкли к определённому набору продуктов. Мы можем годами покупать одни и те же продукты, готовить знакомые блюда и даже не подозревать, сколько других вариантов существует — не только вкусных, но и полезных.</p>
         </div>
         <figure style="margin:0">
-          <div class="photo-frame portrait">
+          <div class="photo-frame food-shot">
             <img src="img/my-food.jpg" alt="Примеры моего рациона и блюд" onerror="this.parentElement.classList.add('is-empty')">
             <div class="photo-placeholder">
               <span>Мой рацион</span>
@@ -1110,7 +1338,7 @@ footer{
 
       <div class="text-photo-split photo-left">
         <figure style="margin:0">
-          <div class="photo-frame portrait">
+          <div class="photo-frame food-shot">
             <img src="img/dessert.jpg" alt="Полезный десерт за 5 минут без сахара из авокадо и семян чиа" onerror="this.parentElement.classList.add('is-empty')">
             <div class="photo-placeholder">
               <span>Десерт за 5 минут</span>
@@ -1131,7 +1359,9 @@ footer{
       <p>На восприятие вкуса часто влияет прошлый опыт и то, к каким продуктам мы привыкли. С точки зрения психологии, это можно объяснить и нашими убеждениями: если мы заранее думаем, что «здоровая еда — это невкусно», мозг с большей вероятностью именно так её и оценит.</p>
       <p>И этот же принцип работает в любых других целях. Наши устоявшиеся представления о том, что возможно, сложно или нам недоступно, незаметно сужают выбор.</p>
 
-      <p class="vertical-accent">Поэтому один из важных критериев достижения целей — работа с ограничивающими убеждениями: иногда нужно выйти за рамки привычного и попробовать действовать иначе.</p>
+      <div class="white-box">
+        <p>Поэтому один из важных критериев достижения целей — работа с ограничивающими убеждениями: иногда нужно выйти за рамки привычного и попробовать действовать иначе.</p>
+      </div>
 
       <p>Человек может прекрасно понимать, зачем ему заниматься спортом, хорошо питаться, искренне хотеть привести себя в форму, но годами откладывать тренировки. Или же вести блог, сменить профессию, уйти из отношений, где плохо, но желание могут перевешивать тревога, страх неудачи или даже успеха, перфекционизм, страх осуждения окружающих, отсутствие необходимых навыков или уверенности в себе.</p>
       <p>Поэтому важно не только понять, чего вы хотите и зачем, но и разобраться, что именно мешает вам двигаться к этому. Иногда, чтобы начать действовать, нужно сначала поработать со своими страхами, убеждениями или освоить навыки, которых пока не хватает.</p>
@@ -1421,6 +1651,38 @@ footer{
   function getStore(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function setStore(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function delStore(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  // Боковое оглавление (мобильная версия)
+  var menuOpen = document.getElementById("menu-open");
+  var menuClose = document.getElementById("menu-close");
+  var drawer = document.getElementById("mobile-drawer");
+  var backdrop = document.getElementById("drawer-backdrop");
+
+  function openDrawer(){
+    drawer.classList.add("open");
+    backdrop.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    menuOpen.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+  function closeDrawer(){
+    drawer.classList.remove("open");
+    backdrop.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    menuOpen.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+  if(menuOpen && drawer && backdrop){
+    menuOpen.addEventListener("click", openDrawer);
+    menuClose.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    drawer.querySelectorAll("a").forEach(function(link){
+      link.addEventListener("click", closeDrawer);
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+    });
+  }
 
   // Прогресс чтения
   var bar = document.getElementById("read-bar");
