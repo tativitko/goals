@@ -1092,6 +1092,294 @@ footer{
   opacity:1;
   transform:none;
 }
+
+/* === APPLE-LEVEL EDITORIAL CHOREOGRAPHY === */
+:root{
+  --ease-apple:cubic-bezier(.16,1,.3,1);
+  --ease-silk:cubic-bezier(.25,1,.5,1);
+}
+
+/* деликатное живое свечение фона (quiet luxury atmosphere) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-20% -10% auto -10%;
+  height:75vh;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 48% at 18% 12%,rgba(124,142,120,.09),transparent 70%),
+    radial-gradient(ellipse 50% 44% at 86% 18%,rgba(181,158,132,.11),transparent 70%);
+  animation:ambientBreath 16s ease-in-out infinite alternate;
+}
+@keyframes ambientBreath{
+  0%{transform:translate3d(0,0,0) scale(1);opacity:.85}
+  100%{transform:translate3d(0,14px,0) scale(1.04);opacity:1}
+}
+
+/* тень шапки при скролле + активный пункт оглавления */
+.topbar{
+  transition:box-shadow .4s var(--ease-apple),background .4s var(--ease-apple);
+}
+.topbar.scrolled{
+  background:rgba(247,245,240,.92);
+  box-shadow:0 8px 30px -22px rgba(28,27,25,.24);
+}
+.top-nav a{
+  position:relative;
+  padding-block:4px;
+}
+.top-nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-2px;
+  height:1.5px;
+  background:var(--sage-deep);
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .38s var(--ease-apple);
+}
+.top-nav a.active{
+  color:var(--ink);
+  font-weight:400;
+}
+.top-nav a.active::after{transform:scaleX(1)}
+.drawer-list a.active{
+  color:var(--sage-deep);
+  font-weight:500;
+}
+.drawer-list a.active .d-num{color:var(--sage-deep)}
+
+/* хореография появления Hero */
+.hero-copy .eyebrow,
+.hero-copy h1,
+.hero-copy .hero-sub,
+.hero-copy .hero-meta{
+  opacity:0;
+  transform:translate3d(0,26px,0);
+  transition:opacity 1s var(--ease-apple),transform 1.1s var(--ease-apple);
+}
+.hero-copy .eyebrow::before{
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .9s var(--ease-apple) .15s;
+}
+body.is-ready .hero-copy .eyebrow{opacity:1;transform:none;transition-delay:.05s}
+body.is-ready .hero-copy .eyebrow::before{transform:scaleX(1)}
+body.is-ready .hero-copy h1{opacity:1;transform:none;transition-delay:.16s}
+body.is-ready .hero-copy .hero-sub{opacity:1;transform:none;transition-delay:.28s}
+body.is-ready .hero-copy .hero-meta{opacity:1;transform:none;transition-delay:.38s}
+
+.hero .photo-frame{
+  opacity:0;
+  transform:translate3d(0,22px,0) scale(.975);
+  transition:opacity 1.15s var(--ease-apple) .2s,transform 1.25s var(--ease-apple) .2s,clip-path 1.25s var(--ease-apple) .2s;
+}
+body.is-ready .hero .photo-frame{
+  opacity:1;
+  transform:none;
+}
+
+/* архитектурная линия над заголовками разделов (рисуется слева направо) */
+.section-head{
+  position:relative;
+  border-top:none;
+}
+.section-head::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:1px;
+  background:rgba(28,27,25,.38);
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform 1.05s var(--ease-apple) .08s;
+}
+.section.in .section-head::before{transform:scaleX(1)}
+.section-head .section-num{
+  opacity:0;
+  transform:translate3d(0,12px,0);
+  transition:opacity .8s var(--ease-apple) .15s,transform .8s var(--ease-apple) .15s;
+}
+.section-head h2{
+  opacity:0;
+  transform:translate3d(0,20px,0);
+  transition:opacity .95s var(--ease-apple) .22s,transform .95s var(--ease-apple) .22s;
+}
+.section.in .section-head .section-num,
+.section.in .section-head h2{
+  opacity:1;
+  transform:none;
+}
+
+/* кинематографичное раскрытие фото + мягкий скролл-параллакс */
+.photo-frame:not(.is-empty){
+  clip-path:inset(6% 0 0 0 round 2px);
+  transition:clip-path 1.15s var(--ease-apple);
+}
+.photo-frame.img-in:not(.is-empty),
+body.is-ready .hero .photo-frame:not(.is-empty){
+  clip-path:inset(0 0 0 0 round 2px);
+}
+.photo-frame img{
+  --py:0px;
+  --ps:1.06;
+  transform:translate3d(0,var(--py),0) scale(var(--ps));
+  transition:transform .9s var(--ease-apple);
+  will-change:transform;
+}
+.photo-frame.parallax-active img{
+  transition:none;
+}
+.photo-frame:hover img{
+  --ps:1.085;
+}
+
+/* эффект Apple: слова в цитатах плавно «проявляются» при прокрутке */
+.editorial-quote{
+  position:relative;
+  border-left:none;
+  overflow:hidden;
+}
+.editorial-quote::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:2.5px;
+  background:var(--sage);
+  transform:scaleY(0);
+  transform-origin:top center;
+  transition:transform .95s var(--ease-apple) .12s;
+}
+.editorial-quote.el-in::before{transform:scaleY(1)}
+.editorial-quote .q-word{
+  display:inline;
+  opacity:.24;
+  transition:opacity .28s ease-out;
+}
+.editorial-quote .q-word.lit{
+  opacity:1;
+}
+
+/* плавное всплытие отдельных карточек, акцентов и практик */
+.anim-item{
+  opacity:0;
+  transform:translate3d(0,26px,0) scale(.988);
+  transition:opacity .88s var(--ease-apple),transform .95s var(--ease-apple);
+}
+.anim-item.el-in{
+  opacity:1;
+  transform:none;
+}
+
+/* каскад для цепочки «А зачем?» */
+.why-step{
+  opacity:0;
+  transform:translate3d(0,22px,0);
+  transition:opacity .75s var(--ease-apple),transform .8s var(--ease-apple),box-shadow .35s var(--ease-apple);
+}
+.why-chain.el-in .why-step{opacity:1;transform:none}
+.why-chain.el-in .why-step:nth-child(1){transition-delay:.05s}
+.why-chain.el-in .why-step:nth-child(2){transition-delay:.16s}
+.why-chain.el-in .why-step:nth-child(3){transition-delay:.27s}
+.why-chain.el-in .why-step:nth-child(4){transition-delay:.38s}
+.why-step:hover{
+  transform:translate3d(0,-3px,0);
+  box-shadow:0 12px 26px -18px rgba(28,27,25,.22);
+}
+
+/* каскад для парных карточек (Цель-состояние / Инструмент и Раньше / Сейчас) */
+.duo-card,.compare-col{
+  opacity:0;
+  transform:translate3d(0,28px,0);
+  transition:opacity .85s var(--ease-apple),transform .92s var(--ease-apple),box-shadow .35s var(--ease-apple);
+}
+.duo-grid.el-in .duo-card,
+.compare-grid.el-in .compare-col{opacity:1;transform:none}
+.duo-grid.el-in .duo-card:nth-child(2),
+.compare-grid.el-in .compare-col:nth-child(2){transition-delay:.14s}
+.duo-card:hover,.compare-col:hover{
+  transform:translate3d(0,-3px,0);
+  box-shadow:0 16px 34px -22px rgba(28,27,25,.22);
+}
+
+/* каскад + мягкий световой блик Apple для Bento-сетки */
+.bento-card{
+  position:relative;
+  overflow:hidden;
+  opacity:0;
+  transform:translate3d(0,28px,0) scale(.98);
+  transition:opacity .85s var(--ease-apple),transform .9s var(--ease-apple),border-color .3s var(--ease-apple),box-shadow .35s var(--ease-apple);
+}
+.bento-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(124,142,120,.11),transparent 70%);
+  transition:opacity .35s ease;
+}
+.bento-card:hover::after{opacity:1}
+.bento-card:hover{
+  transform:translate3d(0,-3px,0);
+  border-color:rgba(91,109,89,.32);
+  box-shadow:0 16px 36px -24px rgba(28,27,25,.2);
+}
+.bento.el-in .bento-card{opacity:1;transform:none}
+.bento.el-in .bento-card:nth-child(1){transition-delay:.04s}
+.bento.el-in .bento-card:nth-child(2){transition-delay:.11s}
+.bento.el-in .bento-card:nth-child(3){transition-delay:.18s}
+.bento.el-in .bento-card:nth-child(4){transition-delay:.25s}
+.bento.el-in .bento-card:nth-child(5){transition-delay:.32s}
+.bento.el-in .bento-card:nth-child(6){transition-delay:.39s}
+
+/* микро-индикатор сохранения в практиках */
+.wb-meta{
+  transition:color .25s ease,transform .25s var(--ease-apple);
+}
+.wb-meta.saved-pulse{
+  color:var(--ink);
+  transform:translateY(-1px);
+}
+
+/* мягкий отклик кнопки копирования */
+.btn-copy.copied{
+  background:var(--ink);
+}
+
+/* тактильный сдвиг стрелок на кнопках */
+.btn-primary span,
+.social-btn span:last-child{
+  display:inline-block;
+  transition:transform .3s var(--ease-apple);
+}
+.btn-primary:hover span{transform:translateY(3px)}
+.social-btn:hover span:last-child{transform:translateX(4px)}
+
+/* уважение настройки «Уменьшение движения» на iPhone/Mac */
+@media (prefers-reduced-motion:reduce){
+  body::before{animation:none}
+  .hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-sub,.hero-copy .hero-meta,
+  .hero .photo-frame,.section-head .section-num,.section-head h2,
+  .anim-item,.why-step,.duo-card,.compare-col,.bento-card{
+    opacity:1!important;
+    transform:none!important;
+  }
+  .section-head::before,.hero-copy .eyebrow::before,.editorial-quote::before{
+    transform:none!important;
+  }
+  .photo-frame:not(.is-empty){clip-path:none!important}
+  .photo-frame img{transform:none!important}
+  .editorial-quote .q-word{opacity:1!important}
+}
+
 </style>
 </head>
 <body>
@@ -1647,12 +1935,20 @@ footer{
 <script>
 (function(){
   var PREFIX = "tativitko-ql-v2-";
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function getStore(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function setStore(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function delStore(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-  // Боковое оглавление (мобильная версия)
+  // 1. Плавный запуск Hero-хореографии
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.body.classList.add("is-ready");
+    });
+  });
+
+  // 2. Боковое оглавление (мобильная версия)
   var menuOpen = document.getElementById("menu-open");
   var menuClose = document.getElementById("menu-close");
   var drawer = document.getElementById("mobile-drawer");
@@ -1684,44 +1980,198 @@ footer{
     });
   }
 
-  // Прогресс чтения
-  var bar = document.getElementById("read-bar");
-  function syncProgress(){
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
-    bar.style.width = pct + "%";
+  // 3. Подготовка Apple-цитат (пословное проявление при скролле)
+  var quotes = Array.prototype.slice.call(document.querySelectorAll(".editorial-quote"));
+  var quoteWordGroups = [];
+  if(!reducedMotion){
+    quotes.forEach(function(q){
+      var raw = q.textContent.trim();
+      var words = raw.split(/\s+/);
+      q.textContent = "";
+      var spans = [];
+      words.forEach(function(w, idx){
+        var sp = document.createElement("span");
+        sp.className = "q-word";
+        sp.textContent = w;
+        q.appendChild(sp);
+        if(idx < words.length - 1) q.appendChild(document.createTextNode(" "));
+        spans.push(sp);
+      });
+      quoteWordGroups.push({el: q, words: spans});
+    });
   }
-  window.addEventListener("scroll", syncProgress, {passive:true});
-  window.addEventListener("resize", syncProgress, {passive:true});
-  syncProgress();
 
-  // Плавное появление секций
+  // 4. Помечаем ключевые карточки для плавного всплытия
+  var animTargets = document.querySelectorAll(
+    ".note-card, .white-box, .vertical-accent, .workbook, .export-card, .editorial-quote, .why-chain, .duo-grid, .compare-grid, .bento"
+  );
+  animTargets.forEach(function(el){
+    if(
+      !el.classList.contains("why-chain") &&
+      !el.classList.contains("duo-grid") &&
+      !el.classList.contains("compare-grid") &&
+      !el.classList.contains("bento")
+    ){
+      el.classList.add("anim-item");
+    }
+  });
+
+  var photoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame"));
+
+  // 5. IntersectionObserver для секций, карточек и фото
   var reveals = document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
+  if("IntersectionObserver" in window && !reducedMotion){
+    var sectionIO = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if(entry.isIntersecting){
           entry.target.classList.add("in");
-          io.unobserve(entry.target);
+          sectionIO.unobserve(entry.target);
         }
       });
-    }, {threshold:0.08, rootMargin:"0px 0px -32px 0px"});
-    reveals.forEach(function(el){ io.observe(el); });
+    }, {threshold:0.06, rootMargin:"0px 0px -36px 0px"});
+    reveals.forEach(function(el){ sectionIO.observe(el); });
+
+    var itemIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("el-in");
+          itemIO.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:"0px 0px -40px 0px"});
+    animTargets.forEach(function(el){ itemIO.observe(el); });
+
+    var photoIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("img-in");
+          photoIO.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.1, rootMargin:"0px 0px -24px 0px"});
+    photoFrames.forEach(function(el){ photoIO.observe(el); });
   }else{
     reveals.forEach(function(el){ el.classList.add("in"); });
+    animTargets.forEach(function(el){ el.classList.add("el-in"); });
+    photoFrames.forEach(function(el){ el.classList.add("img-in"); });
   }
 
-  // Автосохранение ответов
+  // 6. Единый 60fps цикл на requestAnimationFrame:
+  //    прогресс чтения, тень шапки, scrollspy, параллакс фото, проявление слов в цитатах
+  var bar = document.getElementById("read-bar");
+  var topbar = document.querySelector(".topbar");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".top-nav a, .drawer-list a"));
+  var trackedSections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
+  var parallaxItems = photoFrames.map(function(frame){
+    return {frame: frame, img: frame.querySelector("img")};
+  }).filter(function(item){ return !!item.img; });
+
+  var ticking = false;
+  function updateOnScroll(){
+    ticking = false;
+    var scrollY = window.scrollY || window.pageYOffset;
+    var vh = window.innerHeight || 1;
+    var docH = document.documentElement.scrollHeight - vh;
+
+    // Прогресс чтения
+    var pct = docH > 0 ? Math.min(100, Math.max(0, (scrollY / docH) * 100)) : 0;
+    bar.style.width = pct + "%";
+
+    // Тень верхней панели
+    if(topbar){
+      topbar.classList.toggle("scrolled", scrollY > 24);
+    }
+
+    // Активный раздел (Scrollspy)
+    var currentId = "";
+    var probe = scrollY + vh * 0.32;
+    for(var i = 0; i < trackedSections.length; i++){
+      var sec = trackedSections[i];
+      if(sec.offsetTop <= probe) currentId = sec.id;
+    }
+    navLinks.forEach(function(a){
+      var href = a.getAttribute("href");
+      a.classList.toggle("active", href === "#" + currentId);
+    });
+
+    if(reducedMotion) return;
+
+    // Мягкий скролл-параллакс для всех фото
+    var maxShift = window.innerWidth < 680 ? 14 : 22;
+    for(var j = 0; j < parallaxItems.length; j++){
+      var item = parallaxItems[j];
+      if(item.frame.classList.contains("is-empty")) continue;
+      var rect = item.frame.getBoundingClientRect();
+      if(rect.bottom < -60 || rect.top > vh + 60) continue;
+      var centerOffset = ((rect.top + rect.height * 0.5) - vh * 0.5) / (vh * 0.65);
+      var clamped = Math.max(-1, Math.min(1, centerOffset));
+      item.frame.classList.add("parallax-active");
+      item.img.style.setProperty("--py", (-clamped * maxShift).toFixed(2) + "px");
+    }
+
+    // Apple-проявление слов в цитатах по мере прокрутки
+    for(var k = 0; k < quoteWordGroups.length; k++){
+      var group = quoteWordGroups[k];
+      var qRect = group.el.getBoundingClientRect();
+      if(qRect.bottom < 0 || qRect.top > vh) continue;
+      var progress = (vh * 0.88 - qRect.top) / (vh * 0.48);
+      progress = Math.max(0, Math.min(1, progress));
+      var total = group.words.length;
+      var litCount = Math.ceil(progress * total);
+      for(var w = 0; w < total; w++){
+        if(w < litCount){
+          group.words[w].classList.add("lit");
+        }else{
+          group.words[w].classList.remove("lit");
+        }
+      }
+    }
+  }
+
+  function requestTick(){
+    if(!ticking){
+      ticking = true;
+      requestAnimationFrame(updateOnScroll);
+    }
+  }
+  window.addEventListener("scroll", requestTick, {passive:true});
+  window.addEventListener("resize", requestTick, {passive:true});
+  updateOnScroll();
+
+  // 7. Мягкий световой блик в Bento-карточках (на десктопе)
+  if(!reducedMotion && window.matchMedia && window.matchMedia("(hover: hover)").matches){
+    document.querySelectorAll(".bento-card").forEach(function(card){
+      card.addEventListener("mousemove", function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+
+  // 8. Автосохранение ответов с живой индикацией «Сохранено ✓»
   var fields = document.querySelectorAll("[data-save]");
   fields.forEach(function(el){
     var val = getStore(PREFIX + el.id);
     if(val !== null) el.value = val;
+    var wb = el.closest(".workbook");
+    var meta = wb ? wb.querySelector(".wb-meta") : null;
+    var timer = null;
     el.addEventListener("input", function(){
       setStore(PREFIX + el.id, el.value);
+      if(meta){
+        meta.textContent = "Сохранено ✓";
+        meta.classList.add("saved-pulse");
+        clearTimeout(timer);
+        timer = setTimeout(function(){
+          meta.textContent = "Автосохранение";
+          meta.classList.remove("saved-pulse");
+        }, 1600);
+      }
     });
   });
 
-  // Сбор текста для заметок
+  // 9. Сбор текста для заметок и копирование
   function buildNotes(){
     var out = [
       "МОИ ОТВЕТЫ",
@@ -1750,6 +2200,17 @@ footer{
   var clearBtn = document.getElementById("clear-answers");
   var statusEl = document.getElementById("copy-status");
   var fallbackEl = document.getElementById("copy-fallback");
+  var copyTimer = null;
+
+  function flashCopied(){
+    copyBtn.textContent = "Скопировано ✓";
+    copyBtn.classList.add("copied");
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      copyBtn.textContent = "Скопировать ответы";
+      copyBtn.classList.remove("copied");
+    }, 2200);
+  }
 
   function fallbackCopy(text){
     fallbackEl.hidden = false;
@@ -1760,6 +2221,7 @@ footer{
       if(document.execCommand("copy")){
         fallbackEl.hidden = true;
         statusEl.textContent = "Скопировано — теперь вставьте ответы в «Заметки».";
+        flashCopied();
         return;
       }
     }catch(e){}
@@ -1772,6 +2234,7 @@ footer{
       navigator.clipboard.writeText(text).then(function(){
         fallbackEl.hidden = true;
         statusEl.textContent = "Скопировано — теперь вставьте ответы в «Заметки».";
+        flashCopied();
       }, function(){
         fallbackCopy(text);
       });
